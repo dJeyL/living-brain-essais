@@ -11,11 +11,15 @@ source_base="${2:-$(dirname "$0")/../base}"
   echo "pas de base dans $source_base : donner le chemin du clone de living-brain" >&2
   exit 2
 }
+# Sous Windows, c'est souvent « python » ; « python3 » peut y être un leurre qui échoue.
+python=python3
+"$python" -c '' 2>/dev/null || python=python
 source_base="$(cd "$source_base" && pwd)"
 mkdir -p "$1"
 cd "$1"
-rsync -a --exclude .git "$source_base/" ./
-python3 - <<'PY'
+cp -R "$source_base/." ./
+rm -rf ./.git
+"$python" - <<'PY'
 import datetime
 import re
 import shutil
@@ -39,7 +43,7 @@ readme = Path("README.md")
 texte = readme.read_text(encoding="utf-8")
 readme.write_text(texte.replace("[exemples/](exemples/)", "`exemples/`"), encoding="utf-8")
 PY
-python3 outils/base.py --index
+"$python" outils/base.py --index
 git init -q -b main
 git config core.hooksPath .githooks
 git add -A

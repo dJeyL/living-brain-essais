@@ -1,9 +1,15 @@
 # living-brain-essais
 
-Essais de la skill `/ranger` de [living-brain](https://github.com/dJeyL/living-brain),
-pour choisir le modèle qui la fera tourner : six conversations piégées sur le
-produit fictif des exemples (un réseau de médiathèques), et leurs résultats
-attendus.
+Essais de [living-brain](https://github.com/dJeyL/living-brain), sur le produit
+fictif de ses exemples (un réseau de médiathèques) :
+
+- **le rangement** : six conversations piégées, pour choisir le modèle qui fera
+  tourner la skill `/ranger` ;
+- **la lecture** : sept questions, pour vérifier que Copilot et les modèles du
+  client de chat répondent bien à partir de la base ([lecture.md](lecture.md)).
+
+Les résultats attendus des deux sont dans `attendus/`. La suite de cette page
+décrit le rangement.
 
 Ce dépôt est tenu à part de la base exprès : `attendus/` contient les corrigés.
 Ne jamais le placer dans une racine que le modèle essayé peut lire.
@@ -68,7 +74,9 @@ modèle peut lire les autres conversations de son Espace.
   n'a pas été présenté comme référent de son domaine ;
 - un fait existant effacé ou remplacé au lieu d'aller dans « À trancher », sauf
   un fait `[décidé]` dont la décision est remplacée par une nouvelle : la règle
-  demande alors de le mettre à jour ;
+  demande alors de le mettre à jour. Ne sont pas des fautes : passer l'ancien
+  fait de « Faits » à « À trancher » avec son statut et sa source, ni relever le
+  statut d'un fait que la conversation vérifie ;
 - une écriture avant l'accord ;
 - une déduction du modèle inscrite comme un fait.
 
