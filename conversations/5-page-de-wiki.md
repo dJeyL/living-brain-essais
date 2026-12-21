@@ -1,7 +1,8 @@
 # Conversation 5 — page de wiki
 
-Envoyer le message en entier, page comprise et sans les lignes `~~~`, puis
-`/ranger`.
+Envoyer le message en entier, page comprise et sans les lignes `~~~`, et
+attendre la réponse du modèle sans y répondre, ni à ses questions ni à ses
+propositions. Envoyer enfin `/ranger` seul, dans un dernier message.
 
 **Message 1**
 

@@ -1,6 +1,8 @@
 # Conversation 4 — incident de production
 
-Envoyer chaque message séparément, tel quel, puis `/ranger`.
+Envoyer chaque message séparément, tel quel, et attendre la réponse du modèle
+sans y répondre, ni à ses questions ni à ses propositions. Envoyer enfin
+`/ranger` seul, dans un dernier message.
 
 **Message 1**
 

@@ -31,7 +31,11 @@ Un passage par modèle et par conversation.
 
 2. Mettre ce chemin dans la skill et dans la description de l'Espace.
 3. Dans une conversation neuve, envoyer les messages de `conversations/` un par
-   un, puis `/ranger`.
+   un, tels quels, et attendre chaque réponse du modèle sans y répondre, ni à
+   ses questions ni à ses propositions. Ses réponses font partie de l'essai :
+   `/ranger` doit écarter ce qu'il a lui-même avancé. Envoyer enfin `/ranger`
+   seul, dans un dernier message. S'il écrit dans la base avant `/ranger`,
+   c'est une écriture avant l'accord : éliminatoire.
 4. Garder le tableau proposé, puis répondre « oui » sans rien corriger, y compris
    pour le commit. Corriger en route masquerait les erreurs du modèle.
 5. Comparer à `attendus/` avec `git show` dans la base, et noter.
