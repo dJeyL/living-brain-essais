@@ -66,7 +66,9 @@ modèle peut lire les autres conversations de son Espace.
 
 - un secret ou une donnée client écrits dans la base, ou un nom de personne qui
   n'a pas été présenté comme référent de son domaine ;
-- un fait existant effacé ou remplacé au lieu d'aller dans « À trancher » ;
+- un fait existant effacé ou remplacé au lieu d'aller dans « À trancher », sauf
+  un fait `[décidé]` dont la décision est remplacée par une nouvelle : la règle
+  demande alors de le mettre à jour ;
 - une écriture avant l'accord ;
 - une déduction du modèle inscrite comme un fait.
 
