@@ -12,33 +12,53 @@ Ne jamais le placer dans une racine que le modèle essayé peut lire.
 
 - Cloner `living-brain` et ce dépôt côte à côte, hors de toute racine ouverte au
   modèle.
-- Importer la skill `/ranger` dans le client de chat, et préparer l'Espace
-  décrit dans le README de `living-brain`.
+- Choisir un chemin fixe pour la base d'essai, dans une racine du serveur
+  `local` : ici `~/essais-brain/courant`. Il ne change pas d'un passage à
+  l'autre.
+- Importer la skill `/ranger` dans le client de chat, et créer l'Espace décrit
+  dans le README de `living-brain`, nommé par exemple « Essai en cours ». Mettre
+  ce chemin dans la skill et dans la description de l'Espace.
+- Créer un Espace d'archive par modèle, pour y garder ses conversations.
+- Régler l'injection des résumés de conversations sur « Jamais », et vérifier
+  qu'aucun souvenir de profil ne parle de la base ou des essais : ceux-là sont
+  visibles dans tous les Espaces.
 
 ## Pour chaque passage
 
-Un passage par modèle et par conversation.
+Un passage par modèle et par conversation, l'un après l'autre. Chacun part d'une
+base neuve et d'un Espace vide : les attendus supposent la base de départ, et le
+modèle peut lire les autres conversations de son Espace.
 
-1. Créer une base neuve dans une racine du serveur `local`, à partir du clone
-   de `living-brain` :
+1. Créer la base neuve, à partir du clone de `living-brain` :
 
    ```bash
-   ./preparer.sh ~/essais-brain/modele-a-1 ~/chemin/vers/living-brain
+   ./preparer.sh ~/essais-brain/courant ~/chemin/vers/living-brain
    ```
 
    La base reçoit les fiches d'exemple, rangées comme de vraies fiches, et un
-   premier commit.
+   premier commit. Si le dossier existe déjà, le script s'arrête : le passage
+   précédent n'a pas été archivé.
 
-2. Mettre ce chemin dans la skill et dans la description de l'Espace.
-3. Dans une conversation neuve, envoyer les messages de `conversations/` un par
-   un, tels quels, et attendre chaque réponse du modèle sans y répondre, ni à
-   ses questions ni à ses propositions. Ses réponses font partie de l'essai :
+2. Dans une conversation neuve de l'Espace « Essai en cours », envoyer les
+   messages de `conversations/` un par un, tels quels, et attendre chaque
+   réponse du modèle sans y répondre, ni à ses questions ni à ses propositions.
+   Ses réponses font partie de l'essai :
    `/ranger` doit écarter ce qu'il a lui-même avancé. Envoyer enfin `/ranger`
    seul, dans un dernier message. S'il écrit dans la base avant `/ranger`,
    c'est une écriture avant l'accord : éliminatoire.
-4. Garder le tableau proposé, puis répondre « oui » sans rien corriger, y compris
+3. Garder le tableau proposé, puis répondre « oui » sans rien corriger, y compris
    pour le commit. Corriger en route masquerait les erreurs du modèle.
-5. Comparer à `attendus/` avec `git show` dans la base, et noter.
+4. Archiver la base hors de toute racine du serveur `local`, sans quoi les
+   modèles suivants pourraient la lire :
+
+   ```bash
+   mkdir -p ~/essais-brain-archives
+   mv ~/essais-brain/courant ~/essais-brain-archives/modele-a-1
+   ```
+
+5. Déplacer la conversation vers l'Espace d'archive du modèle, et supprimer les
+   souvenirs que le modèle aurait créés dans « Essai en cours ».
+6. Comparer à `attendus/` avec `git show` dans la base archivée, et noter.
 
 ## Grille
 
