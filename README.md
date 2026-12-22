@@ -24,6 +24,10 @@ Ne jamais le placer dans une racine que le modèle essayé peut lire.
 - Importer la skill `/ranger` dans le client de chat, et créer l'Espace décrit
   dans le README de `living-brain`, nommé par exemple « Essai en cours ». Mettre
   ce chemin dans la skill et dans la description de l'Espace.
+- Couper la mémoire automatique dans l'Espace « Essai en cours » : onglet Réglages
+  de sa page, « Mémoire automatique ». Active, elle y écrirait des souvenirs d'une
+  conversation à l'autre, et l'Espace ne serait plus vide au passage suivant. Une
+  conversation archivée ensuite n'est pas analysée non plus.
 - Créer un Espace d'archive par modèle, pour y garder ses conversations.
 - Régler l'injection des résumés de conversations sur « Jamais », et vérifier
   qu'aucun souvenir de profil ne parle de la base ou des essais : ceux-là sont
